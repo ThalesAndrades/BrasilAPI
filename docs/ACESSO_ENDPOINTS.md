@@ -145,8 +145,8 @@ curl https://brasilapi.com.br/api/cvm/corretoras/v1/02332886000104
 | `GET /cvm/fundos/v1` | Lista fundos de investimento registrados na CVM (paginado) |
 | `GET /cvm/fundos/v1/{cnpj}` | Detalhe de um fundo pelo CNPJ |
 
-- **`page`** (query): página da listagem.
-- **`size`** (query): itens por página (1 a 200).
+- **`page`** (query): página da listagem (padrão `1`).
+- **`size`** (query): itens por página (padrão `100`, **máximo 200**). Apenas o limite superior é validado.
 
 ```bash
 curl "https://brasilapi.com.br/api/cvm/fundos/v1?page=1&size=50"
@@ -160,9 +160,9 @@ curl https://brasilapi.com.br/api/cvm/fundos/v1/00000000000000
 | Endpoint | Descrição |
 |---|---|
 | `GET /cptec/v1/cidade` | Lista todas as localidades atendidas pelo CPTEC |
-| `GET /cptec/v1/cidade/{cityName}` | Busca localidades pelo nome (parcial) |
+| `GET /cptec/v1/cidade/{name}` | Busca localidades pelo nome (parcial) |
 | `GET /cptec/v1/clima/capital` | Condições atuais em todas as capitais |
-| `GET /cptec/v1/clima/aeroporto/{icaoCode}` | Condições atuais em um aeroporto (código ICAO de 4 letras) |
+| `GET /cptec/v1/clima/aeroporto/{airport}` | Condições atuais em um aeroporto (código ICAO de 4 letras) |
 | `GET /cptec/v1/clima/previsao/{cityCode}` | Previsão para a cidade (1 dia) |
 | `GET /cptec/v1/clima/previsao/{cityCode}/{days}` | Previsão para até 6 dias |
 | `GET /cptec/v1/clima/previsao/semana/{lat}/{long}` | Previsão por latitude/longitude |
@@ -202,6 +202,7 @@ curl https://brasilapi.com.br/api/ddd/v1/11
 | `GET /feriados/v1/{ano}` | Lista os feriados nacionais do ano |
 
 - **`ano`** (obrigatório): inteiro entre **1900 e 2199**.
+- Chamar `GET /feriados/v1` **sem** o `{ano}` retorna `400` (`"Por favor informe um ano."`).
 
 ```bash
 curl https://brasilapi.com.br/api/feriados/v1/2024
@@ -213,15 +214,17 @@ curl https://brasilapi.com.br/api/feriados/v1/2024
 
 | Endpoint | Descrição |
 |---|---|
-| `GET /fipe/marcas/v1/{tipoVeiculo}` | Marcas por tipo de veículo |
+| `GET /fipe/marcas/v1` | Marcas de **todos** os tipos de veículo |
+| `GET /fipe/marcas/v1/{tipoVeiculo}` | Marcas de um tipo específico de veículo |
 | `GET /fipe/preco/v1/{codigoFipe}` | Preço de um veículo pelo código FIPE |
 | `GET /fipe/tabelas/v1` | Tabelas de referência existentes |
 | `GET /fipe/veiculos/v1/{tipoVeiculo}/{codigoMarca}` | Veículos por marca e tipo |
 
-- **`tipoVeiculo`**: `caminhoes`, `carros` ou `motos`. (Opcional em `/marcas`; omitir traz todos.)
+- **`tipoVeiculo`**: `caminhoes`, `carros` ou `motos`. Omitir (usando `/fipe/marcas/v1`) retorna todos os tipos.
 - **`tabela_referencia`** (query, opcional): código da tabela FIPE; padrão é a mais atual.
 
 ```bash
+curl https://brasilapi.com.br/api/fipe/marcas/v1
 curl https://brasilapi.com.br/api/fipe/marcas/v1/carros
 curl https://brasilapi.com.br/api/fipe/preco/v1/001004-9
 curl https://brasilapi.com.br/api/fipe/tabelas/v1
